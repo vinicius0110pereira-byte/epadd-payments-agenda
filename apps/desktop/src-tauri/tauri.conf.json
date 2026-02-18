@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "EPAD Pagamentos",
+  "version": "0.1.0",
+  "identifier": "com.epad.pagamentos",
+  "build": {
+    "beforeDevCommand": "npm run dev -w apps/web -- --host",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build -w apps/web",
+    "frontendDist": "../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "EPAD - Agenda de Pagamentos",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "EPAD",
+    "shortDescription": "Gestao de acordos e agenda de pagamentos",
+    "longDescription": "Sistema de gestao de acordos e agenda de pagamentos para home care. Permite gerenciar fornecedores, acordos de pagamento e gerar automaticamente a agenda de pagamentos.",
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "wix": {
+        "language": "pt-BR"
+      },
+      "nsis": {
+        "languages": ["PortugueseBR"],
+        "displayLanguageSelector": false
+      }
+    }
+  },
+  "plugins": {
+    "dialog": {
+      "all": true
+    },
+    "fs": {
+      "all": true,
+      "scope": ["$DOWNLOAD/*", "$DOCUMENT/*", "$HOME/*"]
+    }
+  }
+}

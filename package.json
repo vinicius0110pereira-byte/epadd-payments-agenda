@@ -1,0 +1,21 @@
+{
+  "name": "epadd-payments-agenda",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EPAD - Agenda de Pagamentos (Acordos) - Tauri + PWA",
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:desktop": "npm run tauri dev -w apps/desktop",
+    "build:web": "npm run build -w apps/web",
+    "build:desktop": "npm run tauri build -w apps/desktop",
+    "preview:web": "npm run preview -w apps/web",
+    "generate-icons": "node scripts/generate-icons.js"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "keywords": ["epad", "payments", "agenda", "tauri", "pwa"],
+  "author": "EPAD",
+  "license": "MIT"
+}

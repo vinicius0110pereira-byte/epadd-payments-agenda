@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EPAD Icon Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    canvas { border: 1px solid #ccc; margin: 10px; }
+    .download-links { margin-top: 20px; }
+    a { display: inline-block; margin: 10px; padding: 10px 20px; background: #1e40af; color: white; text-decoration: none; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>EPAD Icon Generator</h1>
+  <p>Click the links below to download the icons:</p>
+
+  <canvas id="icon192" width="192" height="192"></canvas>
+  <canvas id="icon512" width="512" height="512"></canvas>
+
+  <div class="download-links">
+    <a id="download192" download="pwa-192x192.png">Download 192x192</a>
+    <a id="download512" download="pwa-512x512.png">Download 512x512</a>
+  </div>
+
+  <script>
+    function generateIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#1e40af');
+      gradient.addColorStop(1, '#3b82f6');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Rounded corners effect
+      ctx.fillStyle = '#1e40af';
+
+      // Draw "EP" text
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.35}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('EP', size / 2, size / 2 - size * 0.1);
+
+      // Draw subtitle
+      ctx.font = `${size * 0.12}px Arial`;
+      ctx.fillText('PAGAMENTOS', size / 2, size / 2 + size * 0.2);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    const icon192 = generateIcon(document.getElementById('icon192'), 192);
+    const icon512 = generateIcon(document.getElementById('icon512'), 512);
+
+    document.getElementById('download192').href = icon192;
+    document.getElementById('download512').href = icon512;
+  </script>
+</body>
+</html>
